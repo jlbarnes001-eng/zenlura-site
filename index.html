@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR One Media — Intelligence Files</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>QR One Media</h1>
+    <p>Market‑driven intelligence files. Updated fast.</p>
+    <nav><a href="#shop">Shop</a> · <a href="mailto:support@qronemedia.com">Support</a></nav>
+  </header>
+
+  <main id="shop">
+    <h2>Latest Files</h2>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer>
+    <small>© QR One Media • Powered by Vercel • Gumroad checkout</small>
+  </footer>
+
+  <script>
+    async function loadProducts(){
+      const res = await fetch('/data/products.json');
+      const items = await res.json();
+      const grid = document.getElementById('grid');
+      grid.innerHTML = items.map(p => `
+        <article class="card">
+          <img src="${p.cover_image_url || '/assets/placeholder.png'}" alt="${p.title} cover" />
+          <h3>${p.title}</h3>
+          <p class="sub">${p.subtitle || ''}</p>
+          <p class="price">$${p.price}</p>
+          <a class="btn" href="${p.gumroad_url || p.stripe_url || '#'}" target="_blank" rel="noopener">Buy</a>
+        </article>
+      `).join('');
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
